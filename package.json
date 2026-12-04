@@ -1,0 +1,46 @@
+{
+  "name": "ember-drover",
+  "version": "0.1.0",
+  "description": "A small browser game about herding drifting embers home to the hearth before the night runs out. TypeScript and Canvas 2D, no assets, runs offline.",
+  "keywords": [
+    "game",
+    "canvas",
+    "typescript",
+    "vite",
+    "web-audio",
+    "herding",
+    "arcade",
+    "offline",
+    "github-pages"
+  ],
+  "license": "MIT",
+  "author": "Roman Baranov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonderful-guy/ember-drover.git"
+  },
+  "homepage": "https://wonderful-guy.github.io/ember-drover/",
+  "bugs": {
+    "url": "https://github.com/wonderful-guy/ember-drover/issues"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

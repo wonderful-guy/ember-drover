@@ -1,0 +1,278 @@
+:root {
+  --bg: #05070f;
+  --panel: rgba(16, 20, 40, 0.92);
+  --text: #f6f2e6;
+  --dim: rgba(246, 242, 230, 0.7);
+  --accent: #f0e442;
+  --accent-ink: #1a1500;
+  --line: rgba(255, 255, 255, 0.16);
+  --blue: #56b4e9;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body.high-contrast {
+  --panel: #000;
+  --dim: #ddd;
+  --accent: #fff;
+  --accent-ink: #000;
+  --line: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 5, 12, 0.45);
+  overflow-y: auto;
+}
+
+#overlay[hidden] {
+  display: none;
+}
+
+.panel {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  line-height: 1.5;
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: 0.01em;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  margin: 18px 0 6px;
+  color: var(--dim);
+}
+
+.tagline {
+  margin: 0 0 16px;
+  color: var(--dim);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.settings {
+  margin: 16px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.settings legend {
+  color: var(--dim);
+  padding: 0 4px;
+}
+
+.settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.settings input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.scores {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.scores li span:first-child {
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+
+.stats dt {
+  color: var(--dim);
+}
+
+.stats dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.controls caption {
+  text-align: left;
+  color: var(--dim);
+  padding-bottom: 4px;
+}
+
+.controls th,
+.controls td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+}
+
+#hud-controls {
+  position: absolute;
+  top: max(var(--field-top, 44px), env(safe-area-inset-top));
+  right: max(var(--field-right, 10px), env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+
+#hud-controls[hidden],
+#btn-flare[hidden] {
+  display: none;
+}
+
+#hud-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+#hud-controls svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--text);
+  stroke: var(--text);
+}
+
+#btn-mute[aria-pressed='false'] .wave {
+  display: none;
+}
+
+#btn-mute[aria-pressed='false'] {
+  opacity: 0.6;
+}
+
+#btn-flare {
+  position: absolute;
+  right: max(calc(var(--field-right, 10px) + 10px), env(safe-area-inset-right));
+  bottom: max(var(--field-bottom, 18px), env(safe-area-inset-bottom));
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(86, 180, 233, 0.3);
+  border: 2px solid var(--blue);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.noscript {
+  padding: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
