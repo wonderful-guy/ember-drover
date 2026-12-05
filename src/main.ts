@@ -12,7 +12,9 @@ import { loadRecords, loadSettings, memoryStorage, recordRun, saveSettings, type
 import { createWorld, FLARE, step, type SimEvent, type World } from './game/world';
 import { DEFAULT_PALETTE, HIGH_CONTRAST_PALETTE } from './render/palette';
 import { Renderer, type FloatText } from './render/renderer';
+import { initPage } from './page';
 import { overlayHtml, type OverlayView } from './ui';
+import '@fontsource-variable/inter';
 import './style.css';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -57,6 +59,8 @@ let shake = 0;
 let lastTick = -1;
 let vp: Viewport = computeViewport(1, 1, WORLD_W, WORLD_H);
 let dpr = 1;
+const syncPage = initPage();
+let shownScreen: GameState['screen'] | null = null;
 
 // ---- settings ----------------------------------------------------------
 
@@ -129,9 +133,12 @@ function renderOverlay(): void {
   const playing = state.screen === 'playing';
   hudControls.hidden = !playing;
   flareBtn.hidden = !(playing && coarsePointer.matches);
+  document.body.dataset.screen = state.screen;
+  syncPage({ screen: state.screen, level: state.level, bestLevel: records.bestLevel });
   if (playing) {
-    overlay.hidden = true;
-    overlay.innerHTML = '';
+    // The last menu stays in place while the overlay fades out. CSS hides it from focus and clicks.
+    overlay.classList.remove('is-open');
+    shownScreen = null;
     canvas.focus({ preventScroll: true });
     return;
   }
@@ -145,8 +152,11 @@ function renderOverlay(): void {
     settings,
     result,
   };
-  overlay.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title">${overlayHtml(view)}</div>`;
-  overlay.hidden = false;
+  // Only a change of screen plays the entrance. A settings change redraws in place.
+  const enter = shownScreen !== state.screen ? ' enter' : '';
+  shownScreen = state.screen;
+  overlay.innerHTML = `<div class="panel${enter}" role="dialog" aria-modal="true" aria-labelledby="overlay-title">${overlayHtml(view)}</div>`;
+  overlay.classList.add('is-open');
   overlay.querySelector<HTMLButtonElement>('button.primary')?.focus({ preventScroll: true });
 }
 

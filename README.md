@@ -6,15 +6,18 @@ A small browser game about herding drifting embers home to the hearth before the
 
 **Play it: https://wonderful-guy.github.io/ember-drover/**
 
-![Level 1: the drover (blue lantern) behind a flock of embers, the hearth below](docs/playing.png)
+![Screenshot](docs/screenshot.png)
 
 You are the drover, a small lantern that embers shy away from. They drift, flock and scatter like sheep. You never touch them: you move so that they move where you want, around frost that puts them out, against the wind, and away from wisps that hunt them.
+
+![Level 1: the drover (blue lantern) behind a flock of embers, the hearth below](docs/playing.png)
 
 ## What it does
 
 - 12 handcrafted levels, then an endless mode that keeps adding pressure. Layouts come from a seeded PRNG, so every player gets the same level 7.
 - New ideas arrive one at a time: walls, split flocks, frost, wind, wisps, and a hearth that moves.
 - Keyboard, mouse and touch controls, pause, and a short how-to-play screen.
+- A light page around the game: the play field sits in a framed card, menus and results open as cards over it with short transitions, and below it are a card for each of the 12 levels (the one you are on is marked) and a controls card whose keycaps light up as you press the keys.
 - Scoring with combos, a time bonus and a bonus for losing nothing. The top 5 runs are kept in localStorage.
 - Sound effects synthesized with the Web Audio API (no audio files), with a mute toggle.
 - Particles, a fixed 60 Hz simulation with interpolated rendering, and a canvas that stays sharp on any screen and pixel ratio.
@@ -119,6 +122,8 @@ src/game/        pure logic, no DOM, all unit tested
 src/render/      canvas renderer and the two palettes
 src/audio.ts     Web Audio sound effects
 src/ui.ts        DOM menus
+src/page.ts      level cards and live keycaps on the page
+src/style.css    light theme for the page, menus and HUD buttons
 src/main.ts      wiring: loop, events, resize, input listeners
 ```
 
@@ -126,7 +131,7 @@ src/main.ts      wiring: loop, events, resize, input listeners
 - **Pure simulation.** `step()` takes the world, one input sample and `dt`, and returns events (`delivered`, `lost`, `flare`, `won`, `failed`). The DOM layer turns events into sound and particles. This is what makes the physics, scoring and level rules testable without a browser.
 - **Herding.** Embers follow simple flocking rules (wander, separation, cohesion, alignment) plus a flee force from the drover that grows as you get closer. That is enough to make them act like a flock that you steer, not objects you push.
 - **Seeded levels.** Each level hashes `seed:index` into a PRNG. Placement retries until a grid search confirms every ember group can reach every position of the hearth around walls and frost.
-- **Responsive canvas.** The world is 960 by 600 units, fitted into the window with letterboxing. The backing store is sized by `devicePixelRatio` (watched for changes, such as moving the window to another monitor), so lines stay sharp.
+- **Responsive canvas.** The world is 960 by 600 units, drawn in a framed card that keeps that shape and sizes itself to the window. On narrow screens the menus move under the play field. The backing store is sized by `devicePixelRatio` (watched for changes, such as moving the window to another monitor), so lines stay sharp.
 - **Accessibility.** Menus are real HTML buttons and checkboxes over the canvas. Hazards differ by shape, not only by color, and the default palette uses the Okabe-Ito colorblind-safe colors. Reduced motion cuts particles, screen shake and ambient animation.
 
 ## Tests
